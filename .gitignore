@@ -1,0 +1,22 @@
+# Java / Gradle build output
+sportcenter/build/
+sportcenter/.gradle/
+**/target/
+
+# Frontend dependencies and build output
+node_modules/
+sportcenter-frontend/dist/
+
+# Note: sportcenter-frontend/build/ is NOT ignored -- in this Vue CLI 2
+# project it holds the webpack configuration, which is source, not output.
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local environment
+*.env
+application-local.properties
