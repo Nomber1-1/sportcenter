@@ -115,6 +115,28 @@ npm run dev
 cd sportcenter && ./gradlew test
 ```
 
+## Demo data
+
+An empty database means empty pages. `DemoDataSeeder` fills one in: an owner, four instructors
+(one still pending approval), five customers, ten activities (one waiting to be approved), fifteen
+scheduled sessions across five days, and 51 registrations, so some sessions are already nearly full.
+
+```bash
+cd sportcenter
+./gradlew bootRun --args='--spring.profiles.active=demo'
+```
+
+Every row is created through the service layer, so the seeded data obeys the same business rules
+as data entered in the UI: no overlapping sessions, no full classes, no double registration. The
+seeder only runs when no account exists yet, so restarting is safe, and it does nothing at all on
+the default profile.
+
+Seeded logins — `owner` / `owner` for the owner dashboard, or any instructor (`marta.kowalski`) and
+customer (`alex.tremblay`) username with the password `Password123`.
+
+If your database already holds accounts, the seeder skips itself. Point it at a fresh database, or
+clear the tables, to see the data.
+
 ## About this repository
 
 A cleaned copy of the team's original course repository. Removed were a committed `node_modules/`
