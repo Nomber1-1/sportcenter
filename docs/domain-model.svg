@@ -11,10 +11,11 @@
     .inher{ stroke:#0f766e; stroke-width:1.8; fill:none; }
     .title{ font:600 22px -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; fill:#0f172a; }
     .sub  { font:14px -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; fill:#64748b; }
+    .note { font:12.5px -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; fill:#94a3b8; }
   </style>
 
   <text class="title" x="48" y="42">SportCenter domain model</text>
-  <text class="sub" x="48" y="66">8 entities · modelled in Umple · persisted by Hibernate over PostgreSQL</text>
+  <text class="sub" x="48" y="66">the eight classes Hibernate persists · generated from SportCenter.ump · PostgreSQL</text>
 
   <!-- Account -->
   <rect class="hdr"  x="48" y="96"  width="250" height="34" rx="6"/>
@@ -26,7 +27,7 @@
   <!-- AccountRole -->
   <rect class="hdr"  x="48" y="252" width="250" height="34" rx="6"/>
   <rect class="ent"  x="48" y="286" width="250" height="48" rx="6"/>
-  <text class="name" x="64" y="275">AccountRole</text>
+  <text class="name" x="64" y="275">AccountRole (abstract)</text>
   <text class="fld"  x="64" y="308">accountRoleId : int (PK)</text>
 
   <!-- Customer -->
@@ -74,7 +75,7 @@
   <!-- Account 1 - 1 AccountRole -->
   <path class="line" d="M173 192 L173 252"/>
   <text class="card" x="184" y="212">1</text>
-  <text class="card" x="184" y="246">1</text>
+  <text class="card" x="184" y="246">0..1</text>
 
   <!-- inheritance fan-out -->
   <path class="inher" d="M298 300 L340 300 L340 193 L400 193"/>
@@ -102,4 +103,7 @@
   <text class="card" x="660" y="361">1</text>
   <text class="card" x="716" y="392">*</text>
   <text class="rel" x="656" y="418">supervises</text>
+
+  <text class="note" x="48" y="664">SportCenter.ump also declares an aggregate root, SportCenter, that owns each entity 1 &lt;@&gt;- *. It was never mapped to a JPA entity, so it is not drawn here.</text>
+  <text class="note" x="48" y="684">ScheduledActivity.capacity was added to the Java model after generation, so it appears above but not in the .ump.</text>
 </svg>

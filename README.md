@@ -41,7 +41,12 @@ The domain model was specified in **Umple** — see `sportcenter/src/main/java/S
 and the entity classes generated from that model, which is why the model layer carries Umple's
 generated structure rather than hand-written getters and associations.
 
-![SportCenter domain model. Account is one-to-one with AccountRole, which Customer, Instructor and Owner inherit from. An Instructor supervises many ScheduledActivities, an Activity is scheduled many times, and a Customer holds many Registrations, each one pointing at a single ScheduledActivity.](docs/domain-model.svg)
+That model declares nine classes. One of them, `SportCenter`, is an aggregate root that owns every
+entity, and it never received a JPA mapping, so the persisted model is the eight drawn below.
+`ScheduledActivity.capacity` went the other way: it exists in the Java model and not in the `.ump`,
+added when the capacity rule was written.
+
+![SportCenter domain model. Each Account has at most one of each role, and Customer, Instructor and Owner inherit from the abstract AccountRole. An Instructor supervises many ScheduledActivities, an Activity is scheduled many times, and a Customer holds many Registrations, each one pointing at a single ScheduledActivity.](docs/domain-model.svg)
 
 `Registration` is the join entity between `Customer` and `ScheduledActivity`, and that is why the
 capacity and duplicate checks in `RegistrationManagementService` are two queries against one table
