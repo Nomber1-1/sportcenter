@@ -118,8 +118,8 @@ cd sportcenter && ./gradlew test
 ## Demo data
 
 An empty database means empty pages. `DemoDataSeeder` fills one in: an owner, four instructors
-(one still pending approval), five customers, ten activities (one waiting to be approved), fifteen
-scheduled sessions across five days, and 51 registrations, so some sessions are already nearly full.
+(one still pending approval), twelve customers, ten activities (one waiting to be approved), fifteen
+scheduled sessions across five days, and 98 registrations, with two sessions already at capacity.
 
 ```bash
 cd sportcenter

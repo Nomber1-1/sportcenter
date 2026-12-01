@@ -104,7 +104,11 @@ public class DemoDataSeeder implements CommandLineRunner {
     }
 
     private List<Customer> seedCustomers() {
-        String[] usernames = { "alex.tremblay", "samira.haddad", "lucas.bernard", "emilie.roy", "noah.patel" };
+        String[] usernames = {
+                "alex.tremblay", "samira.haddad", "lucas.bernard", "emilie.roy", "noah.patel",
+                "chloe.gagnon", "omar.aziz", "jade.lefebvre", "felix.caron", "ines.morel",
+                "theo.bergeron", "maya.singh",
+        };
         List<Customer> customers = new ArrayList<>();
         for (String username : usernames) {
             accountService.createAccount(username, PASSWORD);
@@ -149,7 +153,7 @@ public class DemoDataSeeder implements CommandLineRunner {
                 "Spinning", "Barbell Basics", "Pilates Mat",
                 "Boxing Conditioning", "Kettlebell Circuits", "Morning Yoga",
         };
-        int[] capacities = { 18, 12, 15, 14, 12, 15, 20, 14, 15, 18, 12, 15, 14, 12, 15 };
+        int[] capacities = { 12, 10, 9, 12, 10, 9, 12, 10, 9, 12, 10, 9, 12, 10, 9 };
         LocalTime[][] slots = {
                 { LocalTime.of(9, 0), LocalTime.of(10, 0) },
                 { LocalTime.of(11, 0), LocalTime.of(12, 0) },
@@ -173,18 +177,21 @@ public class DemoDataSeeder implements CommandLineRunner {
         return created;
     }
 
-    /** Spreads registrations unevenly so no two sessions look identical. */
+    /**
+     * Uneven registration counts, with two sessions filled to capacity so the "class is full"
+     * rule is visible in the UI without anyone having to click a dozen times.
+     */
     private int seedRegistrations(List<ScheduledActivity> sessions, List<Customer> customers) {
+        int[] wanted = { 12, 3, 5, 8, 6, 7, 12, 2, 4, 6, 5, 7, 9, 5, 7 };
         int count = 0;
-        int offset = 0;
-        for (ScheduledActivity session : sessions) {
-            int wanted = Math.min(session.getCapacity(), 2 + (offset % 4));
-            for (int i = 0; i < wanted; i++) {
-                Customer customer = customers.get((offset + i) % customers.size());
+        for (int s = 0; s < sessions.size(); s++) {
+            ScheduledActivity session = sessions.get(s);
+            int seats = Math.min(wanted[s], Math.min(session.getCapacity(), customers.size()));
+            for (int i = 0; i < seats; i++) {
+                Customer customer = customers.get((s * 3 + i) % customers.size());
                 registrationService.createRegistration(customer.getAccountRoleId(), session.getScheduledActivityId());
                 count++;
             }
-            offset++;
         }
         return count;
     }
