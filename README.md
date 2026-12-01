@@ -41,6 +41,12 @@ The domain model was specified in **Umple** — see `sportcenter/src/main/java/S
 and the entity classes generated from that model, which is why the model layer carries Umple's
 generated structure rather than hand-written getters and associations.
 
+![SportCenter domain model. Account is one-to-one with AccountRole, which Customer, Instructor and Owner inherit from. An Instructor supervises many ScheduledActivities, an Activity is scheduled many times, and a Customer holds many Registrations, each one pointing at a single ScheduledActivity.](docs/domain-model.svg)
+
+`Registration` is the join entity between `Customer` and `ScheduledActivity`, and that is why the
+capacity and duplicate checks in `RegistrationManagementService` are two queries against one table
+rather than a walk over the session list.
+
 ## Registration rules
 
 Registration is the part with real logic in it. `RegistrationManagementService.createRegistration`
